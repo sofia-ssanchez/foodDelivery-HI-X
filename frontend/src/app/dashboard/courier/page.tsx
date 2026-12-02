@@ -135,7 +135,7 @@ export default function CourierDashboard() {
           </button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-6 items-start">
-          <nav aria-label="Courier dashboard menu" className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 flex flex-col gap-3 md:sticky md:top-5">
+          <nav aria-label="Courier dashboard menu" className="dashboard-nav">
             <p className="eyebrow px-2 mb-2">Courier menu</p>
             {(["Map", ...tabs] as const).map((item) => <button key={item} type="button" aria-pressed={tab === item} onClick={() => setTab(item)}
               className={`btn btn-full flex justify-between gap-3 ${tab === item ? "btn-primary" : "btn-secondary"}`}>

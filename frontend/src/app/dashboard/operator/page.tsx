@@ -165,27 +165,27 @@ export default function OperatorDashboard() {
             <h1 className="page-title mt-3">Platform overview</h1>
           </div>
 
-          <nav aria-label="Operator dashboard" className="flex flex-wrap items-center gap-3 mt-6">
+          <nav aria-label="Operator dashboard" className="dashboard-tabs mt-6">
             <button type="button" aria-pressed={section === "overview"} className={`btn ${section === "overview" ? "btn-primary" : "btn-secondary"}`} onClick={() => setSection("overview")}>Overview</button>
             <button type="button" aria-pressed={section === "map"} className={`btn ${section === "map" ? "btn-primary" : "btn-secondary"}`} onClick={() => setSection("map")}>Map</button>
             <button type="button" aria-pressed={section === "operations"} className={`btn ${section === "operations" ? "btn-primary" : "btn-secondary"}`} onClick={() => setSection("operations")}>Operations</button>
             <Link
               href="/dashboard/operator/orders"
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 text-sm font-semibold hover:opacity-80 transition"
+              className="btn btn-secondary"
             >
               Order history →
             </Link>
 
             <Link
               href="/dashboard/operator/refunds"
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 text-sm font-semibold hover:opacity-80 transition"
+              className="btn btn-secondary"
             >
               Review refund requests →
             </Link>
 
             <Link
               href="/dashboard/operator/ledger"
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 text-sm font-semibold hover:opacity-80 transition"
+              className="btn btn-secondary"
             >
               View order ledger →
             </Link>
