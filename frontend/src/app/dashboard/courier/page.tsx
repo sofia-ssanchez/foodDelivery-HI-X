@@ -17,6 +17,8 @@ type Delivery = {
   delivered_at: string | null;
   status: string;
   created_at: string;
+  offered_at: string;
+  expired_at: string | null;
   restaurant_latitude: string;
   restaurant_longitude: string;
   lines: { id: number; name: string; quantity: number }[];
@@ -28,7 +30,7 @@ type Tab = (typeof tabs)[number];
 const labels: Record<string, string> = {
   ready: "Awaiting pickup", picked_up: "Out for delivery", delivered: "Delivered",
   offered: "Delivery offer", accepted: "Accepted", completed: "Completed", declined: "Declined", reassigned: "Reassigned",
-  cancelled: "Cancelled", partially_refunded: "Partially refunded", refunded: "Refunded",
+  cancelled: "Cancelled", expired: "Expired", partially_refunded: "Partially refunded", refunded: "Refunded",
 };
 
 export default function CourierDashboard() {
@@ -105,10 +107,22 @@ export default function CourierDashboard() {
       action === "accept" || action === "pickup" ? "My deliveries" : "Offers", order.id);
   }
 
+  const historyByOrder = new Map<number, Delivery[]>();
+  for (const attempt of activity?.history ?? []) {
+    const attempts = historyByOrder.get(attempt.order_id) ?? [];
+    attempts.push(attempt);
+    historyByOrder.set(attempt.order_id, attempts);
+  }
+  for (const attempts of historyByOrder.values()) {
+    attempts.sort((a, b) => b.id - a.id);
+  }
+
   const groups: Record<Tab, Delivery[]> = {
     Offers: activity?.offers ?? [],
     "My deliveries": activity?.active_assignment ? [activity.active_assignment] : [],
-    History: activity?.history ?? [],
+    History: [...historyByOrder.values()]
+      .map((attempts) => attempts[0])
+      .sort((a, b) => b.id - a.id),
   };
   const hasActiveDelivery = groups["My deliveries"].length > 0;
   const disabled = loading || refreshing || pending !== null || !activity;
@@ -169,6 +183,26 @@ export default function CourierDashboard() {
                   {order.lines.map((line) => <li key={line.id}>{line.quantity} × {line.name}</li>)}
                 </ul>
                 <div className="mt-auto">
+                  {tab === "History" && (
+                    <details className="mt-3">
+                      <summary className="cursor-pointer font-semibold">
+                        View attempts ({historyByOrder.get(order.order_id)?.length ?? 0})
+                      </summary>
+                      <ul className="mt-2 space-y-2 text-sm">
+                        {historyByOrder.get(order.order_id)?.map((attempt) => (
+                          <li key={attempt.id}>
+                            <span className="font-semibold">{labels[attempt.status] ?? attempt.status}</span>
+                            {" · Offered "}
+                            <time dateTime={attempt.offered_at}>{new Date(attempt.offered_at).toLocaleString()}</time>
+                            {attempt.expired_at && <>
+                              {" · Expired "}
+                              <time dateTime={attempt.expired_at}>{new Date(attempt.expired_at).toLocaleString()}</time>
+                            </>}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                   {tab === "Offers" && <div className="flex flex-wrap gap-2">
                     <button type="button" className="btn btn-primary" disabled={disabled || hasActiveDelivery || courierStatus !== "idle"} onClick={() => act(order, "accept")}>{pending === order.id ? "Updating…" : "Accept offer"}</button>
                     <button type="button" className="btn btn-secondary" disabled={disabled} onClick={() => act(order, "decline")}>Decline</button>
