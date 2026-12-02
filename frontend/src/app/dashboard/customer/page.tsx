@@ -397,7 +397,7 @@ export default function CustomerDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-6 items-start">
           <nav
             aria-label="Customer dashboard"
-            className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 flex flex-col gap-3 md:sticky md:top-5"
+            className="dashboard-nav"
           >
             <p className="eyebrow px-2 mb-2">Your account</p>
 

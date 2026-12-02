@@ -1,5 +1,6 @@
 "use client";
 
+import AuthBrand from "@/components/auth-brand";
 import { demoFetch } from "@/lib/demo-toasts";
 import { useState } from "react";
 import type { ComponentProps } from "react";
@@ -114,28 +115,17 @@ export default function SignupPage() {
 
   return (
     <main className="page-container botanical-background">
-      <section className="botanical-card page-content grid grid-cols-1 md:grid-cols-2">
+      <section className="botanical-card page-content auth-layout">
         {/* Left branding panel */}
-        <div className="brand-panel flex flex-col justify-between p-8 md:p-12">
-          <div>
-            <p className="text-4xl font-semibold uppercase tracking-[0.2em] brand-accent">
-              Five Leaf Clover
-            </p>
-            <br/>
-            <p className="text-4xl font-bold leading-tight tracking-tight md:text-xl">
-              Discover fresh plant-based meals from local restaurants around you!
-            </p>
-          </div>
-
-        </div>
+        <AuthBrand />
 
         {/* Signup form */}
-        <div className="p-6 sm:p-10 md:p-12">
+        <div className="auth-form">
           <p className="eyebrow">Join now!</p>
 
-          <h2 className="page-title mt-3">Create your account</h2>
+          <h1 className="page-title mt-3">Create your account</h1>
 
-          <form onSubmit={handleSubmit} className="form-stack">
+          <form onSubmit={handleSubmit} className="form-stack mt-8">
             <div className="form-field">
               <label className="form-label" htmlFor="username">
                 Username
